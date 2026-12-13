@@ -1,6 +1,6 @@
 {
-  "name": "SmartLabel — Etiquetas de inventario",
-  "short_name": "SmartLabel",
+  "name": "Pedidos · COISA HOGAR",
+  "short_name": "Pedidos · COISA HOGAR",
   "description": "Busca productos y prepara etiquetas de inventario para imprimir.",
   "lang": "es",
   "start_url": "./",

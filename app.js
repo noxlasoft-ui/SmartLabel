@@ -385,7 +385,7 @@
     } else if (/mac/i.test(platform)) {
       recommendation = "En este Mac, usa el menú de Chrome o Edge para instalar el sitio como aplicación; Safari también ofrece Añadir al Dock en macOS Sonoma o posterior.";
     } else if (/win/i.test(platform)) {
-      recommendation = "En Windows, Edge y Chrome permiten instalar el sitio desde el icono de instalación o el menú del navegador.";
+      recommendation = "En Windows, instala desde el icono o el menú de Edge o Chrome. Aparecerá como «Pedidos · COISA HOGAR» con su icono azul.";
     } else if (/linux/i.test(platform)) {
       recommendation = "En Linux, instala desde Chrome, Chromium o Edge. Firefox para escritorio no ofrece instalación PWA nativa.";
     }
@@ -402,7 +402,7 @@
 
   document.getElementById("installApp").addEventListener("click", async () => {
     if (isInstalled()) {
-      announce("SmartLabel ya está instalada en este equipo.");
+      announce("Pedidos · COISA HOGAR ya está instalada en este equipo.");
       return;
     }
     if (installPrompt) {
@@ -412,7 +412,7 @@
         await prompt.prompt();
         const choice = await prompt.userChoice;
         announce(choice.outcome === "accepted"
-          ? "SmartLabel se está instalando."
+          ? "Pedidos · COISA HOGAR se está instalando."
           : "La instalación no se completó. Puedes seguir las instrucciones del navegador.");
       } catch {
         announce("No se pudo abrir la instalación nativa. Consulta las instrucciones para tu sistema.");
@@ -429,7 +429,7 @@
     installPrompt = event;
   });
   window.addEventListener("appinstalled", () => {
-    announce("SmartLabel quedó instalada en este equipo.");
+    announce("Pedidos · COISA HOGAR quedó instalada en este equipo.");
     document.getElementById("installApp").textContent = "Instalada";
   });
 
