@@ -7,7 +7,7 @@ Portal web estático para buscar productos del inventario Stellar y preparar eti
 ## Actualizar el inventario
 
 1. Reemplaza `INVENTARIO.xml` por la exportación más reciente de Stellar.
-2. Sube y confirma ese archivo en la rama `main`.
+2. Sube y confirma ese archivo en la rama predeterminada del repositorio.
 3. La acción **Publicar SmartLabel** valida el XML, regenera `catalogo_db.js`, incorpora ese catálogo al sitio y publica la versión actualizada en GitHub Pages. La acción también confirma el catálogo generado en el repositorio.
 
 El catálogo incluye productos activos con código y descripción. Conserva los códigos como texto para mantener ceros iniciales. El precio usa `Precio1` más la suma de `Impuesto1`, `Impuesto2` e `Impuesto3`, redondeado a dos decimales; no usa `Precio2` ni `Precio3`. Los registros sin código o descripción y los productos inactivos se omiten. Los códigos duplicados o precios/impuestos inválidos detienen la actualización sin reemplazar el catálogo válido.
@@ -23,7 +23,7 @@ Opciones del conversor: `--input ruta\INVENTARIO.xml --output ruta\catalogo_db.j
 
 ## Publicar el portal
 
-En GitHub, abre **Settings → Pages** y elige **GitHub Actions** como fuente. Después de habilitar Pages, la acción publica cada cambio del portal o del inventario en `main`. El enlace público aparece en el resumen de la ejecución y en **Settings → Pages**.
+En GitHub, abre **Settings → Pages** y elige **GitHub Actions** como fuente. Después de habilitar Pages, la acción publica cada cambio del portal o del inventario que llegue a la rama predeterminada. El enlace público aparece en el resumen de la ejecución y en **Settings → Pages**.
 
 ## Instalar en una PC
 
