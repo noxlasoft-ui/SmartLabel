@@ -10,6 +10,7 @@
   const printRoot = document.getElementById("printRoot");
   const emptyBatch = document.getElementById("emptyBatch");
   const announcer = document.getElementById("announcer");
+  const installDialog = document.getElementById("installDialog");
   const queue = [];
   let matches = [];
   let activeIndex = -1;
@@ -371,20 +372,66 @@
     announce("No se pudo cargar el catálogo. Comprueba que catalogo_db.js esté disponible.");
   }
 
+  function isInstalled() {
+    return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  }
+
+  function showInstallInstructions() {
+    const platform = navigator.userAgentData?.platform || navigator.platform || "";
+    const browser = navigator.userAgent.toLowerCase();
+    let recommendation = "Usa la opción de instalación del menú del navegador. La aplicación es compatible con Chrome, Edge y Safari en macOS reciente.";
+    if (/mac/i.test(platform) && /safari/.test(browser) && !/chrome|chromium|edg/.test(browser)) {
+      recommendation = "En este Mac, Safari permite instalar el sitio desde Archivo → Añadir al Dock (macOS Sonoma o posterior).";
+    } else if (/mac/i.test(platform)) {
+      recommendation = "En este Mac, usa el menú de Chrome o Edge para instalar el sitio como aplicación; Safari también ofrece Añadir al Dock en macOS Sonoma o posterior.";
+    } else if (/win/i.test(platform)) {
+      recommendation = "En Windows, Edge y Chrome permiten instalar el sitio desde el icono de instalación o el menú del navegador.";
+    } else if (/linux/i.test(platform)) {
+      recommendation = "En Linux, instala desde Chrome, Chromium o Edge. Firefox para escritorio no ofrece instalación PWA nativa.";
+    }
+
+    document.getElementById("installRecommendation").textContent = recommendation;
+    if (typeof installDialog.showModal === "function") installDialog.showModal();
+    else installDialog.setAttribute("open", "");
+  }
+
+  function closeInstallInstructions() {
+    if (typeof installDialog.close === "function") installDialog.close();
+    else installDialog.removeAttribute("open");
+  }
+
   document.getElementById("installApp").addEventListener("click", async () => {
-    if (!installPrompt) {
-      announce("En Chrome o Edge, abre el menú del navegador y selecciona Instalar SmartLabel o Instalar esta aplicación.");
+    if (isInstalled()) {
+      announce("SmartLabel ya está instalada en este equipo.");
       return;
     }
-    installPrompt.prompt();
-    await installPrompt.userChoice;
-    installPrompt = null;
+    if (installPrompt) {
+      const prompt = installPrompt;
+      installPrompt = null;
+      try {
+        await prompt.prompt();
+        const choice = await prompt.userChoice;
+        announce(choice.outcome === "accepted"
+          ? "SmartLabel se está instalando."
+          : "La instalación no se completó. Puedes seguir las instrucciones del navegador.");
+      } catch {
+        announce("No se pudo abrir la instalación nativa. Consulta las instrucciones para tu sistema.");
+        showInstallInstructions();
+      }
+      return;
+    }
+    showInstallInstructions();
   });
+  document.getElementById("closeInstallDialog").addEventListener("click", closeInstallInstructions);
+  document.getElementById("closeInstallDialogFooter").addEventListener("click", closeInstallInstructions);
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
     installPrompt = event;
   });
-  window.addEventListener("appinstalled", () => announce("SmartLabel quedó instalada en este equipo."));
+  window.addEventListener("appinstalled", () => {
+    announce("SmartLabel quedó instalada en este equipo.");
+    document.getElementById("installApp").textContent = "Instalada";
+  });
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     navigator.serviceWorker.register("./service-worker.js").catch(() => {

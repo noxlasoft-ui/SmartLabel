@@ -27,7 +27,7 @@ En GitHub, abre **Settings → Pages** y elige **GitHub Actions** como fuente. D
 
 ## Instalar en una PC
 
-Abre el sitio publicado mediante HTTPS en Chrome o Edge y selecciona **Instalar en PC**. SmartLabel también funciona sin conexión después de cargarla una vez; al volver a conectarse, consulta el catálogo más reciente. Para una vista local, prepara y sirve el sitio:
+Abre el sitio publicado mediante HTTPS y selecciona **Instalar app**. Chrome y Edge pueden mostrar la confirmación nativa; si el navegador no ofrece ese aviso, SmartLabel muestra instrucciones para Windows, macOS y Linux. En macOS Sonoma o posterior, Safari permite instalar desde **Archivo → Añadir al Dock**; en Linux usa Chrome, Chromium o Edge (Firefox de escritorio no ofrece instalación PWA nativa). La primera instalación requiere conexión; después, SmartLabel puede abrirse sin conexión y consulta el catálogo más reciente al volver a conectarse. Para una vista local, prepara y sirve el sitio:
 
 ```powershell
 python exportar_inventario.py
