@@ -1,13 +1,13 @@
 "use strict";
 
-const CACHE_NAME = "smartlabel-shell-v3";
+const CACHE_NAME = "smartlabel-shell-v4";
 const APP_FILES = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./catalogo_db.js",
-  "./manifest.webmanifest",
+  "./manifest.webmanifest?v=4",
   "./icon.svg",
   "./icons/smartlabel-192.png",
   "./icons/smartlabel-512.png",
