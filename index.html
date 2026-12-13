@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Busca productos del inventario y prepara etiquetas para imprimir.">
+  <title>SmartLabel — Etiquetas de inventario</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./catalogo_db.js"></script>
+  <script defer src="./vendor/JsBarcode.all.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="SmartLabel, inicio">
+      <span class="brand-mark" aria-hidden="true">SL</span>
+      <span>
+        <strong>SmartLabel</strong>
+        <small>Etiquetas de inventario</small>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <span id="catalogStatus" class="catalog-status" role="status">Cargando catálogo…</span>
+      <button id="refreshCatalog" class="button button-quiet" type="button" title="Volver a cargar el catálogo actualizado">
+        Actualizar catálogo
+      </button>
+      <button id="installApp" class="button button-primary" type="button">
+        Instalar en PC
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="workspace" aria-labelledby="pageTitle">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">CENTRO DE ETIQUETADO</p>
+          <h1 id="pageTitle">Prepara tu lote</h1>
+          <p class="muted">Busca un producto del inventario o crea una etiqueta manual.</p>
+        </div>
+        <div class="batch-summary" aria-live="polite">
+          <span class="summary-label">ETIQUETAS EN COLA</span>
+          <strong id="totalLabels">0</strong>
+        </div>
+      </div>
+
+      <div class="columns">
+        <aside class="panel editor-panel" aria-label="Buscador y formulario de producto">
+          <div class="panel-heading">
+            <div class="heading-icon" aria-hidden="true">⌕</div>
+            <div>
+              <h2>Buscar producto</h2>
+              <p>Selecciona un resultado para agregarlo al lote.</p>
+            </div>
+          </div>
+
+          <div class="field search-field">
+            <label for="productSearch">Buscar en la base de datos</label>
+            <input id="productSearch" type="search" autocomplete="off" placeholder="Código o descripción…" aria-autocomplete="list" aria-controls="searchResults" aria-expanded="false">
+            <div id="searchResults" class="search-results" role="listbox" aria-label="Productos encontrados" hidden></div>
+            <small class="field-hint">Usa ↑ y ↓ para recorrer, Enter para agregar y Esc para cerrar.</small>
+          </div>
+
+          <form id="manualProductForm" class="manual-form">
+            <div class="section-rule"><span>ETIQUETA MANUAL</span></div>
+            <div class="field">
+              <label for="manualName">Descripción</label>
+              <input id="manualName" name="name" type="text" maxlength="100" required placeholder="Nombre del producto">
+            </div>
+            <div class="field">
+              <label for="manualSize">Medida <span class="optional">(opcional)</span></label>
+              <input id="manualSize" name="size" type="text" maxlength="40" placeholder="Ej. 12 cm">
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="manualCode">Código interno</label>
+                <input id="manualCode" name="code" type="text" maxlength="40" required placeholder="Código">
+              </div>
+              <div class="field">
+                <label for="manualPrice">Precio final ($)</label>
+                <input id="manualPrice" name="price" type="number" min="0" step="0.01" required placeholder="0.00">
+              </div>
+            </div>
+            <div class="field">
+              <label for="manualQuantity">Cantidad</label>
+              <input id="manualQuantity" name="quantity" type="number" min="1" max="200" value="1" required>
+            </div>
+            <button class="button button-primary button-wide" type="submit">Agregar a la cola <span aria-hidden="true">→</span></button>
+          </form>
+
+          <p class="privacy-note"><span aria-hidden="true">◈</span> El catálogo se guarda en el sitio. La cola de impresión permanece en esta sesión.</p>
+        </aside>
+
+        <section class="panel batch-panel" aria-labelledby="batchTitle">
+          <div class="batch-heading">
+            <div>
+              <p class="eyebrow">LOTE ACTUAL</p>
+              <h2 id="batchTitle">Cola de impresión</h2>
+            </div>
+            <button id="clearBatch" class="button button-danger-quiet" type="button">Vaciar cola</button>
+          </div>
+
+          <fieldset class="mode-picker">
+            <legend>Diseño de etiqueta</legend>
+            <label class="mode-option">
+              <input type="radio" name="labelMode" value="price" checked>
+              <span><strong>Precio</strong><small>Descripción, código y precio</small></span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="labelMode" value="wall">
+              <span><strong>Pared</strong><small>Sin precio</small></span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="labelMode" value="barcode">
+              <span><strong>Código de barras</strong><small>CODE 128</small></span>
+            </label>
+          </fieldset>
+
+          <div id="batchList" class="batch-list" aria-live="polite"></div>
+          <div id="emptyBatch" class="empty-state">
+            <span class="empty-icon" aria-hidden="true">▤</span>
+            <strong>Tu cola está vacía</strong>
+            <span>Busca un producto o crea una etiqueta manual para empezar.</span>
+          </div>
+
+          <div class="print-toolbar">
+            <div>
+              <strong>Vista previa</strong>
+              <span>Etiqueta de 57 × 38,5 mm</span>
+            </div>
+            <button id="printBatch" class="button button-print" type="button">
+              <span aria-hidden="true">▣</span> Imprimir lote
+            </button>
+          </div>
+          <div id="labelsContainer" class="labels-preview" aria-label="Vista previa de etiquetas"></div>
+          <p class="print-note">En un navegador normal se abre la vista de impresión. En Windows, <a href="./smartlabel-silent-print.bat" download="SmartLabel-ImpresionDirecta.bat">descarga el iniciador para imprimir directo</a> con Edge y la impresora predeterminada.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>SmartLabel <span aria-hidden="true">·</span> Catálogo sincronizado desde INVENTARIO.xml</span>
+    <span>Para instalar, el sitio debe abrirse mediante HTTPS o localhost.</span>
+  </footer>
+  <div id="announcer" class="visually-hidden" role="status" aria-live="polite"></div>
+  <div id="printRoot" class="print-root" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+name: Publicar SmartLabel
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "INVENTARIO.xml"
+      - "index.html"
+      - "styles.css"
+      - "app.js"
+      - "manifest.webmanifest"
+      - "icon.svg"
+      - "icons/**"
+      - "service-worker.js"
+      - "logo-coisa.png"
+      - "smartlabel-silent-print.bat"
+      - "vendor/**"
+      - "exportar_inventario.py"
+      - "scripts/**"
+      - "requirements.txt"
+      - "tests/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: smartlabel-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencia del conversor
+        run: python -m pip install -r requirements.txt
+      - name: Validar inventario
+        run: python -m unittest discover -s tests -v
+      - name: Regenerar catálogo desde el XML
+        run: python exportar_inventario.py
+      - name: Guardar el catálogo actualizado
+        run: |
+          if ! git diff --quiet -- catalogo_db.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add catalogo_db.js
+            git commit -m "chore: actualizar catálogo desde INVENTARIO.xml"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Preparar archivos del sitio
+        run: python scripts/build_site.py
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Cargar sitio estático
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Publicar sitio
+        id: deployment
+        uses: actions/deploy-pages@v4
