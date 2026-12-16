@@ -7898,7 +7898,7 @@ const catalogoStellar = [
   },
   {
     "codigo": "001320",
-    "name": "60X60-4 ESP'EJO",
+    "name": "60X60-4 ESPEJO",
     "size": "",
     "price": 35.99
   },
