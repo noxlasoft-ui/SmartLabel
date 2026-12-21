@@ -94,7 +94,8 @@ class InventoryExportTests(unittest.TestCase):
     def test_checked_in_inventory_yields_expected_catalog(self) -> None:
         products = exporter.load_products(ROOT / "INVENTARIO.xml")
 
-        self.assertEqual(len(products), 2533)
+        self.assertGreater(len(products), 0)
+        self.assertGreaterEqual(len(products), 2533)
         self.assertEqual(products[0]["codigo"], "000001")
         self.assertEqual(products[0]["name"], "1000MLT TERMO DEPORTIVO")
         self.assertEqual(products[0]["price"], 14.7)

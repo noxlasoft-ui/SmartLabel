@@ -2470,7 +2470,7 @@ const catalogoStellar = [
     "codigo": "000412",
     "name": "HG-01 LIMPIADOR DE BROCHAS MAQ",
     "size": "",
-    "price": 14.86
+    "price": 10.39
   },
   {
     "codigo": "000413",
@@ -14686,13 +14686,13 @@ const catalogoStellar = [
     "codigo": "002463",
     "name": "HG-2 TENDEDERO PLEGABLE 2 SECCIONES",
     "size": "",
-    "price": 35.5
+    "price": 25.5
   },
   {
     "codigo": "002464",
     "name": "HG-3 TENDEDERO PLEGABLE 3 SECCIONES",
     "size": "",
-    "price": 25.5
+    "price": 35.5
   },
   {
     "codigo": "002465",
@@ -15148,7 +15148,7 @@ const catalogoStellar = [
     "codigo": "002540",
     "name": "10537-P POTE DE COCINA PEQ CUADRADO",
     "size": "",
-    "price": 2.6
+    "price": 2.0
   },
   {
     "codigo": "002541",
@@ -15160,7 +15160,7 @@ const catalogoStellar = [
     "codigo": "002542",
     "name": "10536-P POTE DE COCINA PEQ REDONDO",
     "size": "",
-    "price": 2.6
+    "price": 2.0
   },
   {
     "codigo": "002543",
@@ -15173,6 +15173,180 @@ const catalogoStellar = [
     "name": "DL408888 ORGANIZADOR DE DUCHA",
     "size": "",
     "price": 6.98
+  },
+  {
+    "codigo": "002545",
+    "name": "10048-M POTES DE COCINA MED CUADRADO",
+    "size": "",
+    "price": 3.5
+  },
+  {
+    "codigo": "002546",
+    "name": "10048-P POTE DE COCINA PEQ CUADRADO",
+    "size": "",
+    "price": 2.0
+  },
+  {
+    "codigo": "002547",
+    "name": "10017-P POTES DE COCINA PEQ REDONDO",
+    "size": "",
+    "price": 2.0
+  },
+  {
+    "codigo": "002548",
+    "name": "10017-G POTES DE COCINA GRAD REDONDO",
+    "size": "",
+    "price": 4.2
+  },
+  {
+    "codigo": "002549",
+    "name": "HP9950-P POTES DE COCINA IND",
+    "size": "",
+    "price": 3.19
+  },
+  {
+    "codigo": "002550",
+    "name": "HP9950-M POTES DE COCINA IND",
+    "size": "",
+    "price": 5.52
+  },
+  {
+    "codigo": "002551",
+    "name": "HP9950-G POTES DE COCINA IND GRANDE",
+    "size": "",
+    "price": 10.51
+  },
+  {
+    "codigo": "002552",
+    "name": "MU03-43N MUEBLE DE BAÑO NEGRO 43X47CM",
+    "size": "",
+    "price": 79.99
+  },
+  {
+    "codigo": "002553",
+    "name": "MU03-43B MUEBLE DE BAÑO BLANCO 43X47CM",
+    "size": "",
+    "price": 79.99
+  },
+  {
+    "codigo": "002554",
+    "name": "MU03-43GO MUEBLE DE BAÑO GRIS OSCURO 43X47CM",
+    "size": "",
+    "price": 79.99
+  },
+  {
+    "codigo": "002555",
+    "name": "MU03-43GC MUEBLE DE BAÑO GRIS CLARO 43X47CM",
+    "size": "",
+    "price": 79.99
+  },
+  {
+    "codigo": "002556",
+    "name": "MU03-43MCA MUEBLE DE BAÑO MADERA NOGAL 43X47CM",
+    "size": "",
+    "price": 79.99
+  },
+  {
+    "codigo": "002557",
+    "name": "MU03-43MG MUEBLE DE BAÑO GRIS MADERA 43X47CM",
+    "size": "",
+    "price": 79.99
+  },
+  {
+    "codigo": "002558",
+    "name": "MU03-50N MUEBLE DE BAÑO NEGRO 51X47CM",
+    "size": "",
+    "price": 94.99
+  },
+  {
+    "codigo": "002559",
+    "name": "MU03-50B MUEBLE DE BAÑO BLANCO 51X47CM",
+    "size": "",
+    "price": 94.99
+  },
+  {
+    "codigo": "002560",
+    "name": "MU03-50GO MUEBLE DE BAÑO GRIS OSCURO 51X47CM",
+    "size": "",
+    "price": 94.99
+  },
+  {
+    "codigo": "002561",
+    "name": "MU03-50GC MUEBLE DE BAÑO GRIS CLARO 51X47CM",
+    "size": "",
+    "price": 94.99
+  },
+  {
+    "codigo": "002562",
+    "name": "MU03-50MCA MUEBLE DE BAÑO MADERA NOGAL 51X47CM",
+    "size": "",
+    "price": 94.99
+  },
+  {
+    "codigo": "002563",
+    "name": "MU03-50MG MUEBLE DE BAÑO GRIS MADERA 51X47CM",
+    "size": "",
+    "price": 94.99
+  },
+  {
+    "codigo": "002564",
+    "name": "MU04-50N MUEBLE DE BAÑO NEGRO 51X47CM",
+    "size": "",
+    "price": 94.99
+  },
+  {
+    "codigo": "002565",
+    "name": "MU04-50B MUEBLE DE BAÑO BLANCO 51X47CM",
+    "size": "",
+    "price": 94.99
+  },
+  {
+    "codigo": "002566",
+    "name": "MU04-50GO MUEBLE DE BAÑO GRIS OSCURO 51X47CM",
+    "size": "",
+    "price": 94.99
+  },
+  {
+    "codigo": "002567",
+    "name": "MU04-50GC MUEBLE DE BAÑO GRIS CLARO 51X47CM",
+    "size": "",
+    "price": 94.99
+  },
+  {
+    "codigo": "002568",
+    "name": "MU04-50MCA MUEBLE DE BAÑO MADERA NOGAL 51X47CM",
+    "size": "",
+    "price": 94.99
+  },
+  {
+    "codigo": "002569",
+    "name": "MU04-50MG MUEBLE DE BAÑO GRIS MADERA 51X47CM",
+    "size": "",
+    "price": 94.99
+  },
+  {
+    "codigo": "002570",
+    "name": "60X160CM-4B ESPEJO BEIGE",
+    "size": "",
+    "price": 67.5
+  },
+  {
+    "codigo": "002571",
+    "name": "60X160CM-4G ESPEJO GRIS",
+    "size": "",
+    "price": 67.5
+  },
+  {
+    "codigo": "002572",
+    "name": "60X160CM-3B ESPEJO BEIGE",
+    "size": "",
+    "price": 67.5
+  },
+  {
+    "codigo": "002573",
+    "name": "60X160CM-3G ESPEJO GRIS",
+    "size": "",
+    "price": 67.5
   },
   {
     "codigo": "100001114",
