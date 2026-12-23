@@ -213,7 +213,7 @@ h2 { margin-bottom: 5px; font-size: 17px; letter-spacing: -.015em; }
 .labels-preview:empty { display: none; }
 .label-page { width: 57mm; height: 40mm; display: grid; place-items: start center; background: white; overflow: hidden; }
 .label-card { width: 57mm; height: 38.5mm; padding: 1.1mm 1.4mm; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; background: white; color: #101318; }
-.label-logo { width: auto; max-width: 90%; height: 5.5mm; margin: 0 auto; object-fit: contain; }
+.label-logo { width: auto; max-width: 96%; height: 8mm; flex: 0 0 8mm; margin: 0 auto .5mm; object-fit: contain; }
 .label-name { max-width: 100%; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: #101318; font-size: 16pt; font-weight: 900; line-height: 1.02; text-align: center; text-transform: uppercase; overflow-wrap: anywhere; }
 .label-name.name-medium { font-size: 13pt; }
 .label-name.name-small { font-size: 10pt; }
