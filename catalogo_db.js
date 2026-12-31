@@ -15349,6 +15349,150 @@ const catalogoStellar = [
     "price": 67.5
   },
   {
+    "codigo": "002574",
+    "name": "MU01-50N MUEBLE DE BAÑO NEGRO 51X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002575",
+    "name": "MU01-50B MUEBLE DE BAÑO BLANCO 51X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002576",
+    "name": "MU01-50GO MUEBLE DE BAÑO GRIS OSCURO 51X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002577",
+    "name": "MU01-50GC MUEBLE DE BAÑO GRIS CLARO 51X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002578",
+    "name": "MU02-50N MUEBLE DE BAÑO NEGRO 51X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002579",
+    "name": "MU02-50B MUEBLE DE BAÑO BLANCO 51X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002580",
+    "name": "MU02-50GO MUEBLE DE BAÑO GRIS OSCURO 51X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002581",
+    "name": "MU02-50GC MUEBLE DE BAÑO GRIS CLARO 51X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002582",
+    "name": "MU01-43B MUEBLE DE BAÑO BLANCO 43X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002583",
+    "name": "MU01-4GO MUEBLE DE BAÑO GRIS OSCURO 43X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002584",
+    "name": "MU02-43N MUEBLE DE BAÑO NEGRO 43X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002585",
+    "name": "MU02-43B MUEBLE DE BAÑO BLANCO 43X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002586",
+    "name": "MU02-43GO MUEBLE DE BAÑO GRIS OSCURO 43X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002587",
+    "name": "MU02-43GC MUEBLE DE BAÑO GRIS CLARO 43X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002588",
+    "name": "MU04-43N MUEBLE DE BAÑO NEGRO 43X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002589",
+    "name": "MU04-43B MUEBLE DE BAÑO BLANCO 43X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002590",
+    "name": "MU04-43GO MUEBLE DE BAÑO GRIS OSCURO 43X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002591",
+    "name": "MU04-43GC MUEBLE DE BAÑO GRIS CLARO 43X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002592",
+    "name": "MU04-43MCA MUEBLE DE BAÑO MADERA NOGAL 43X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002593",
+    "name": "MU04-43MG MUEBLE DE BAÑO GRIS MADERA 43X47CM",
+    "size": "",
+    "price": 0.0
+  },
+  {
+    "codigo": "002594",
+    "name": "JM22013 WALL PANEL PLATEADO",
+    "size": "",
+    "price": 16.58
+  },
+  {
+    "codigo": "002595",
+    "name": "REGALO-1 0-20CM",
+    "size": "",
+    "price": 1.0
+  },
+  {
+    "codigo": "002596",
+    "name": "REGALO-2 20-40CM",
+    "size": "",
+    "price": 2.0
+  },
+  {
+    "codigo": "002597",
+    "name": "REGALO-3 REGALO DESDE 50CM",
+    "size": "",
+    "price": 5.0
+  },
+  {
     "codigo": "100001114",
     "name": "PRODUCTO PRUEBA 202609",
     "size": "",
